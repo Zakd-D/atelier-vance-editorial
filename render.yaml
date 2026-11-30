@@ -1,0 +1,23 @@
+databases:
+  - name: atelier-vance-db
+    plan: free
+    databaseName: atelier_vance
+    user: atelier_vance_user
+
+services:
+  - type: web
+    name: atelier-vance-editorial
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: atelier-vance-db
+          property: connectionString
+      - key: ADMIN_TOKEN
+        generateValue: true

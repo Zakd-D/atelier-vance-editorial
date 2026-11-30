@@ -1,0 +1,21 @@
+{
+  "name": "atelier-vance-editorial",
+  "version": "1.0.0",
+  "description": "Editorial web platform & 4-step clinical booking system inspired by Violaine & Jeremy art direction, built with Express + PostgreSQL/SQLite for Render deployment.",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1"
+  }
+}
