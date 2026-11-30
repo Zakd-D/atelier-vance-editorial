@@ -1,0 +1,219 @@
+/* ==========================================================================
+   ATELIER VANCE — EDITORIAL & MINERAL GLASSMORPHISM DESIGN SYSTEM
+   Art Direction Reference: Violaine & Jérémy (Parisian Print + Hot-Foil + Quartz Glass)
+   ========================================================================== */
+
+:root {
+  /* 0. Safe Perceptual Color Space Token (Modern Web Guidance: visual-effects) */
+  --in-oklab: ;
+
+  /* 1. Primitive Palette — Mineral Paper & Limestone */
+  --ds-paper-100: #fcfaf7;
+  --ds-paper-200: #f7f4ef;
+  --ds-paper-300: #efeae1;
+  --ds-paper-400: #e4dccd;
+
+  /* 2. Editorial Inks */
+  --ds-ink-900: #141311;
+  --ds-ink-700: #383530;
+  --ds-ink-500: #605b53;
+  --ds-ink-300: #968f84;
+
+  /* 3. Hot-Foil Gold Filaments (4-Stop Metallic Scale, >= 3:1 large-text contrast) */
+  --ds-foil-100: #e5cf9e;
+  --ds-foil-300: #b89254;
+  --ds-foil-500: #96723c;
+  --ds-foil-700: #6e5025;
+  --ds-foil-soft: rgba(168, 132, 76, 0.13);
+  --ds-foil-gradient: linear-gradient(
+    135deg var(--in-oklab),
+    var(--ds-foil-300) 0%,
+    var(--ds-foil-500) 52%,
+    var(--ds-foil-700) 100%
+  );
+  --ds-foil-rule: linear-gradient(
+    90deg var(--in-oklab),
+    transparent 0%,
+    rgba(168, 132, 76, 0.22) 18%,
+    rgba(202, 167, 108, 0.68) 50%,
+    rgba(168, 132, 76, 0.22) 82%,
+    transparent 100%
+  );
+
+  /* 4. Semantic Clinical Status */
+  --ds-status-error: #962b2b;
+  --ds-status-ok: #295640;
+
+  /* 5. Editorial Typography & OpenType Features */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --otf-editorial: 'liga' 1, 'dlig' 1, 'kern' 1, 'onum' 1;
+  --otf-tabular: 'tnum' 1, 'cv02' 1;
+
+  --type-hero: clamp(3.25rem, 6.4vw, 5.75rem);
+  --type-h1: clamp(2.4rem, 4.3vw, 3.85rem);
+  --type-h2: clamp(1.65rem, 2.4vw, 2.25rem);
+  --type-h3: clamp(1.35rem, 1.6vw, 1.6rem);
+  --type-lead: clamp(1.02rem, 1.15vw, 1.14rem);
+  --type-body: 0.9375rem;
+  --type-ui-label: 0.7rem;
+  --type-colophon: 0.64rem;
+
+  /* 6. Blur, Saturation & Opacity Tokens (3-Tier Mineral Glassmorphism) */
+  --blur-veil: blur(10px) saturate(128%);
+  --blur-frosted: blur(20px) saturate(148%);
+  --blur-crystal: blur(28px) saturate(168%);
+
+  --surface-veil: rgba(252, 250, 247, 0.46);
+  --surface-frosted: rgba(252, 250, 247, 0.60);
+  --surface-frosted-hover: rgba(252, 250, 247, 0.78);
+  --surface-crystal: rgba(252, 250, 247, 0.80);
+  --surface-dark-glass: rgba(28, 26, 23, 0.62);
+
+  /* 7. Specular Edges, Refractive Rims & Hairlines */
+  --border-hairline: rgba(20, 19, 17, 0.11);
+  --border-hairline-strong: rgba(20, 19, 17, 0.25);
+  --border-glass: rgba(168, 132, 76, 0.26);
+  --border-glass-active: rgba(168, 132, 76, 0.56);
+
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  --specular-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    inset 1px 0 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(168, 132, 76, 0.16);
+
+  /* 8. Atmospheric Shadows (Warm Ink, Zero Muddy Grey) */
+  --shadow-glass-sm: 0 10px 28px -18px rgba(20, 19, 17, 0.16);
+  --shadow-glass-md: 0 22px 48px -26px rgba(20, 19, 17, 0.21);
+  --shadow-glass-lg: 0 32px 68px -30px rgba(20, 19, 17, 0.28);
+
+  /* 9. Ambient Light Orbs (Behind Glass Surfaces) */
+  --ambient-hero:
+    radial-gradient(640px 480px at 82% 22%, rgba(208, 174, 114, 0.27), transparent 70%),
+    radial-gradient(500px 420px at 14% 78%, rgba(255, 255, 255, 0.82), transparent 72%),
+    radial-gradient(420px 360px at 54% 48%, rgba(228, 214, 190, 0.36), transparent 74%);
+
+  --ambient-section:
+    radial-gradient(580px 440px at 88% 18%, rgba(208, 174, 114, 0.22), transparent 70%),
+    radial-gradient(520px 420px at 10% 84%, rgba(255, 255, 255, 0.78), transparent 72%);
+
+  /* 10. Spatial Scale, Radii & Motion */
+  --max-w: 1320px;
+  --space-section: clamp(4.25rem, 7.2vw, 6.75rem);
+  --radius-editorial: 2px;
+  --radius-pill: 999px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-med: 420ms;
+  --dur-slow: 900ms;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+/* ==========================================================================
+   REUSABLE GLASSMORPHISM PRIMITIVES
+   ========================================================================== */
+
+.glass-veil {
+  background: var(--surface-veil);
+  backdrop-filter: var(--blur-veil);
+  -webkit-backdrop-filter: var(--blur-veil);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow: var(--specular-top), var(--shadow-glass-sm);
+}
+
+.glass-frosted {
+  position: relative;
+  background: var(--surface-frosted);
+  backdrop-filter: var(--blur-frosted);
+  -webkit-backdrop-filter: var(--blur-frosted);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-editorial);
+  box-shadow: var(--specular-rim), var(--shadow-glass-md);
+}
+
+/* Oblique 1px Refractive Specular Rim (White Pearl top-left -> Champagne Gold bottom-right) */
+.glass-frosted::before,
+.glass-crystal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.18) 44%,
+    rgba(202, 167, 108, 0.48) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-crystal {
+  position: relative;
+  background: var(--surface-crystal);
+  backdrop-filter: var(--blur-crystal);
+  -webkit-backdrop-filter: var(--blur-crystal);
+  border: 1px solid var(--border-glass-active);
+  box-shadow: var(--specular-rim), var(--shadow-glass-lg);
+}
+
+/* Fallback when backdrop-filter is unavailable or reduced-transparency is requested */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-veil,
+  .glass-frosted,
+  .glass-crystal {
+    background: rgba(251, 249, 245, 0.95);
+  }
+}
+
+/* ==========================================================================
+   EDITORIAL ORNAMENT & GOLD FILAMENT UTILITIES
+   ========================================================================== */
+
+/* Subtle organic cotton-paper grain overlay (non-invasive, 0.024 opacity) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Editorial Gold-Filament Corner Registration Marks */
+.filament-corners {
+  position: relative;
+}
+
+.filament-corners::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, var(--ds-foil-300) 10px, transparent 10px) 0 0 / 20px 20px no-repeat,
+    linear-gradient(to bottom, var(--ds-foil-300) 10px, transparent 10px) 0 0 / 20px 20px no-repeat,
+    linear-gradient(to left, var(--ds-foil-300) 10px, transparent 10px) 100% 100% / 20px 20px no-repeat,
+    linear-gradient(to top, var(--ds-foil-300) 10px, transparent 10px) 100% 100% / 20px 20px no-repeat;
+  opacity: 0.72;
+}
+
+/* Non-rectangular SVG foil stamps use drop-shadow instead of box-shadow */
+.foil-drop-shadow {
+  filter: drop-shadow(0 2px 6px rgba(124, 93, 48, 0.22));
+}
+
