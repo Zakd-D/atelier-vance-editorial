@@ -83,17 +83,55 @@
         </div>
 
         <figure class="hero-figure">
-          <div class="frame">
+          <div class="frame hero-frame">
             <img
               src="/images/hero-portrait.jpg"
-              alt="Retrato editorial de la Dra. Elena Vance en su estudio clínico de Zürich"
+              alt="Editorial portrait of Dr. Elena Vance at her Zürich clinical atelier"
               width="896"
               height="1200"
               fetchpriority="high"
             />
+            <!-- Violaine & Jeremy inspired gold-filament editorial seal -->
+            <div class="editorial-seal-medallion" aria-hidden="true">
+              <svg class="gold-seal" viewBox="0 0 180 180" width="136" height="136" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="goldFilament" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#DFC48C" />
+                    <stop offset="48%" stop-color="#B08A4F" />
+                    <stop offset="100%" stop-color="#8A6836" />
+                  </linearGradient>
+                  <path id="sealTextPath" d="M 90,90 m -66,0 a 66,66 0 1,1 132,0 a 66,66 0 1,1 -132,0" />
+                </defs>
+                <!-- Outer concentric foil hairlines -->
+                <circle cx="90" cy="90" r="84" stroke="url(#goldFilament)" stroke-width="0.7" stroke-opacity="0.85" />
+                <circle cx="90" cy="90" r="79" stroke="url(#goldFilament)" stroke-width="0.45" stroke-dasharray="2 3" stroke-opacity="0.7" />
+                <circle cx="90" cy="90" r="53" stroke="url(#goldFilament)" stroke-width="0.6" stroke-opacity="0.8" />
+                <circle cx="90" cy="90" r="48" stroke="url(#goldFilament)" stroke-width="0.35" stroke-opacity="0.6" />
+                <!-- Fine radiating gold filaments -->
+                <g stroke="url(#goldFilament)" stroke-width="0.45" stroke-opacity="0.75">
+                  <line x1="90" y1="36" x2="90" y2="54" />
+                  <line x1="90" y1="126" x2="90" y2="144" />
+                  <line x1="36" y1="90" x2="54" y2="90" />
+                  <line x1="126" y1="90" x2="144" y2="90" />
+                  <line x1="52" y1="52" x2="64" y2="64" />
+                  <line x1="116" y1="116" x2="128" y2="128" />
+                  <line x1="128" y1="52" x2="116" y2="64" />
+                  <line x1="64" y1="116" x2="52" y2="128" />
+                </g>
+                <!-- Ornamental 8-point filament star -->
+                <path d="M90 56 C91 79 101 89 124 90 C101 91 91 101 90 124 C89 101 79 91 56 90 C79 89 89 79 90 56 Z" stroke="url(#goldFilament)" stroke-width="0.65" fill="rgba(176,138,79,0.06)" />
+                <circle cx="90" cy="90" r="3" fill="url(#goldFilament)" />
+                <!-- Monogram -->
+                <text x="90" y="94" text-anchor="middle" fill="url(#goldFilament)" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" font-style="italic" letter-spacing="2">A·V</text>
+                <!-- Circular engraved typography -->
+                <text fill="url(#goldFilament)" font-family="'Inter', sans-serif" font-size="6.8" letter-spacing="3.2">
+                  <textPath href="#sealTextPath" startOffset="0%">ATELIER VANCE · ZÜRICH · SWISS PRECISION · MMXXVI ·</textPath>
+                </text>
+              </svg>
+            </div>
           </div>
           <figcaption class="photo-colophon">
-            <span>FIG. 01 — DRA. ELENA VANCE</span>
+            <span>FIG. 01 — DR. ELENA VANCE</span>
             <span>896×1200 · 3:4 · ZÜRICH</span>
           </figcaption>
         </figure>
@@ -192,6 +230,20 @@
         </div>
       </div>
     </section>
+
+    <!-- GOLD FILAMENT EDITORIAL DIVIDER BETWEEN AXES -->
+    <div class="filament-divider" aria-hidden="true">
+      <div class="container filament-divider-inner">
+        <span class="filament-line"></span>
+        <svg class="filament-emblem" viewBox="0 0 120 36" width="120" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 18 H44 M76 18 H114" stroke="#B08A4F" stroke-width="0.6" stroke-opacity="0.7" />
+          <path d="M60 3 C61 13 65 17 75 18 C65 19 61 23 60 33 C59 23 55 19 45 18 C55 17 59 13 60 3 Z" stroke="#B08A4F" stroke-width="0.75" fill="rgba(176,138,79,0.08)" />
+          <circle cx="60" cy="18" r="11" stroke="#B08A4F" stroke-width="0.45" stroke-dasharray="1.5 2.5" stroke-opacity="0.8" />
+          <circle cx="60" cy="18" r="2" fill="#B08A4F" />
+        </svg>
+        <span class="filament-line"></span>
+      </div>
+    </div>
 
     <!-- EJE II: MEDICINA ESTÉTICA & LÁSER -->
     <section class="specialty-section specialty-alt" id="medicina-estetica">

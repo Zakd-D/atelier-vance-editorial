@@ -5,7 +5,13 @@
   --ink: #151412;
   --ink-muted: #5e5952;
   --gold: #a98650;
+  --gold-light: #d7be8a;
   --gold-soft: rgba(169, 134, 80, 0.14);
+  --glass-bg: rgba(251, 249, 246, 0.58);
+  --glass-bg-strong: rgba(251, 249, 246, 0.76);
+  --glass-border: rgba(169, 134, 80, 0.24);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  --glass-shadow: 0 18px 44px -26px rgba(21, 20, 18, 0.18);
   --hairline: rgba(21, 20, 18, 0.13);
   --hairline-strong: rgba(21, 20, 18, 0.28);
   --error: #9e2a2b;
@@ -83,9 +89,11 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(247, 244, 239, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--hairline);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
 }
 
 .header-inner {
@@ -198,9 +206,12 @@ a {
   position: absolute;
   right: 0;
   top: calc(100% + 0.45rem);
-  min-width: 148px;
-  background: var(--paper);
-  border: 1px solid var(--hairline-strong);
+  min-width: 152px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
   display: flex;
   flex-direction: column;
   z-index: 60;
@@ -312,8 +323,14 @@ a {
 
 /* HERO */
 .hero {
+  position: relative;
+  overflow: clip;
   padding: clamp(3rem, 6vw, 5.5rem) 0;
   border-bottom: 1px solid var(--hairline);
+  background:
+    radial-gradient(640px 480px at 82% 24%, rgba(215, 190, 138, 0.22), transparent 70%),
+    radial-gradient(520px 420px at 14% 82%, rgba(235, 224, 206, 0.55), transparent 72%),
+    var(--paper);
 }
 
 .hero-grid {
@@ -333,8 +350,7 @@ a {
 .dual-entry {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
+  gap: 0.9rem;
   margin-bottom: 2.25rem;
 }
 
@@ -343,13 +359,19 @@ a {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  padding: 1.4rem 1.25rem 1.4rem 0;
-  transition: background-color 0.25s ease;
+  padding: 1.45rem 1.4rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
-.entry-card:last-child {
-  padding-left: 1.4rem;
-  border-left: 1px solid var(--hairline);
+.entry-card:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--gold);
+  transform: translateY(-2px);
 }
 
 .entry-card:hover .entry-title {
@@ -401,9 +423,79 @@ figure {
 }
 
 .frame {
+  position: relative;
   overflow: hidden;
   background: var(--paper-alt);
   border: 1px solid var(--hairline);
+}
+
+.hero-frame {
+  overflow: visible;
+}
+
+.hero-frame img {
+  border: 1px solid var(--glass-border);
+}
+
+/* VIOLAINE & JEREMY GOLD-FILAMENT SEAL MEDALLION */
+.editorial-seal-medallion {
+  position: absolute;
+  left: -34px;
+  bottom: 26px;
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(247, 244, 239, 0.72);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(176, 138, 79, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 18px 40px -22px rgba(21, 20, 18, 0.35);
+  z-index: 4;
+}
+
+.gold-seal {
+  animation: seal-drift 64s linear infinite;
+}
+
+@keyframes seal-drift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-seal {
+    animation: none;
+  }
+}
+
+/* GOLD FILAMENT DIVIDER BETWEEN AXES */
+.filament-divider {
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper-alt) 100%);
+  padding: 1.25rem 0;
+}
+
+.filament-divider-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.filament-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(176, 138, 79, 0.48), transparent);
+}
+
+.filament-emblem {
+  flex-shrink: 0;
 }
 
 .frame img {
@@ -492,15 +584,23 @@ figure {
 .bento-treatments {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--hairline);
-  border-left: 1px solid var(--hairline);
+  gap: 0.9rem;
 }
 
 .treatment-card {
   padding: 1.75rem;
-  border-right: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
-  background: rgba(251, 249, 246, 0.55);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.treatment-card:hover {
+  border-color: var(--gold);
+  background: var(--glass-bg-strong);
+  transform: translateY(-2px);
 }
 
 .treatment-card h3 {
@@ -566,7 +666,10 @@ figure {
 /* BOOKING 4-STEP */
 .booking-section {
   padding: clamp(4rem, 7vw, 6.5rem) 0;
-  background: var(--surface);
+  background:
+    radial-gradient(620px 440px at 88% 18%, rgba(215, 190, 138, 0.2), transparent 70%),
+    radial-gradient(500px 400px at 8% 85%, rgba(235, 224, 206, 0.52), transparent 72%),
+    var(--surface);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -574,6 +677,12 @@ figure {
   display: grid;
   gap: 2.25rem;
   max-width: 960px;
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
 }
 
 .booking-step {
@@ -793,6 +902,15 @@ figure {
   color: var(--ink-muted);
 }
 
+.contact-form {
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+}
+
 /* FOOTER */
 .site-footer {
   padding: 3.5rem 0;
@@ -856,10 +974,15 @@ figure {
   .credentials-list {
     grid-template-columns: 1fr;
   }
-  .entry-card:last-child {
-    padding-left: 0;
-    border-left: none;
-    border-top: 1px solid var(--hairline);
+  .editorial-seal-medallion {
+    left: 14px;
+    bottom: 14px;
+    width: 112px;
+    height: 112px;
+  }
+  .gold-seal {
+    width: 102px;
+    height: 102px;
   }
   .slots-grid {
     grid-template-columns: repeat(2, 1fr);
