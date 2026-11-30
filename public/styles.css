@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ATELIER VANCE — APPLICATION STYLESHEET
-   Consumes tokens & primitives from /design-system.css
+   ATELIER VANCE — APPLICATION STYLESHEET v2
+   High-Refraction Glassmorphism + Violaine & Jérémy Parisian Editorial Craft
    ========================================================================== */
 
 *, *::before, *::after {
@@ -20,8 +20,9 @@ body {
   line-height: 1.66;
   font-weight: 300;
   color: var(--ds-ink-900);
-  background: var(--ds-paper-200);
+  background: var(--ambient-hero), var(--ds-paper-200);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 img {
@@ -61,13 +62,67 @@ a {
   white-space: nowrap !important;
 }
 
+/* Fixed Beauty-Tech WebGL Background Canvas (Refracted through all Glassmorphism tiers) */
+.photonic-shader-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
 .container {
-  width: min(var(--max-w), calc(100% - 3rem));
+  position: relative;
+  z-index: 2;
+  width: min(var(--max-w), calc(100% - 3.25rem));
   margin-inline: auto;
 }
 
 /* ==========================================================================
-   HEADER (Crystal Loupe Glass Tier)
+   PARISIAN MONOGRAPH RUNNING MARGINALIA (Violaine & Jérémy Print Signature)
+   ========================================================================== */
+.monograph-rail {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ds-ink-500);
+  opacity: 0.68;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.monograph-rail::before,
+.monograph-rail::after {
+  content: '';
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(180deg, transparent, var(--ds-foil-300), transparent);
+}
+
+@media (max-width: 1420px) {
+  .monograph-rail {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   HEADER (Crystal Loupe Glass Tier + Gold Foil Hairline)
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -76,8 +131,19 @@ a {
   background: var(--surface-crystal);
   backdrop-filter: var(--blur-crystal);
   -webkit-backdrop-filter: var(--blur-crystal);
-  border-bottom: 1px solid var(--border-glass);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
   box-shadow: var(--specular-top), var(--shadow-glass-sm);
+}
+
+.site-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--ds-foil-rule);
+  pointer-events: none;
 }
 
 .header-inner {
@@ -85,21 +151,41 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  min-height: 78px;
+  min-height: 80px;
 }
 
 .brand {
   display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-monogram {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-glass-gold);
+  background: rgba(255, 255, 255, 0.45);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ds-foil-700);
+}
+
+.brand-text {
+  display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .brand-name {
   font-family: var(--font-display);
   font-feature-settings: var(--otf-editorial);
-  font-size: 1.42rem;
+  font-size: 1.44rem;
   font-weight: 500;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
   line-height: 1;
 }
 
@@ -115,7 +201,7 @@ a {
   font-size: var(--type-ui-label);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ds-ink-500);
+  color: var(--ds-ink-700);
 }
 
 .main-nav a {
@@ -187,17 +273,17 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.32rem;
-  padding: 0.3rem 0.6rem;
-  border-radius: var(--radius-editorial);
+  padding: 0.32rem 0.68rem;
+  border-radius: var(--radius-pill);
   background: var(--surface-veil);
   backdrop-filter: var(--blur-veil);
   -webkit-backdrop-filter: var(--blur-veil);
-  border: 1px solid var(--border-glass);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow: var(--specular-top);
   font-size: 0.66rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--ds-ink-500);
+  color: var(--ds-ink-700);
   cursor: pointer;
   transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
@@ -215,8 +301,8 @@ a {
 .lang-dropdown {
   position: absolute;
   right: 0;
-  top: calc(100% + 0.5rem);
-  min-width: 158px;
+  top: calc(100% + 0.55rem);
+  min-width: 164px;
   border-radius: var(--radius-editorial);
   display: flex;
   flex-direction: column;
@@ -225,8 +311,10 @@ a {
 }
 
 .lang-option {
+  position: relative;
+  z-index: 3;
   text-align: left;
-  padding: 0.65rem 0.9rem;
+  padding: 0.68rem 0.95rem;
   border-bottom: 1px solid var(--border-hairline);
   font-size: 0.72rem;
   letter-spacing: 0.11em;
@@ -251,45 +339,49 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  padding: 0.82rem 1.6rem;
+  padding: 0.84rem 1.65rem;
   font-family: var(--font-ui);
   font-size: var(--type-ui-label);
   font-weight: 400;
   letter-spacing: 0.17em;
   text-transform: uppercase;
-  border-radius: var(--radius-editorial);
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
-    background-color var(--dur-fast) var(--ease-editorial),
+    background var(--dur-fast) var(--ease-editorial),
     color var(--dur-fast) var(--ease-editorial),
     border-color var(--dur-fast) var(--ease-editorial),
-    transform var(--dur-fast) var(--ease-editorial);
+    transform var(--dur-fast) var(--ease-editorial),
+    box-shadow var(--dur-fast) var(--ease-editorial);
 }
 
 .btn-outline {
-  background: var(--surface-veil);
-  backdrop-filter: var(--blur-veil);
-  -webkit-backdrop-filter: var(--blur-veil);
+  background: var(--surface-frosted);
+  backdrop-filter: var(--blur-frosted);
+  -webkit-backdrop-filter: var(--blur-frosted);
   color: var(--ds-ink-900);
-  border: 1px solid var(--border-glass-active);
-  box-shadow: var(--specular-top);
+  border: 1px solid var(--border-glass-gold);
+  box-shadow: var(--specular-top), var(--shadow-glass-sm);
 }
 
 .btn-outline:hover {
   border-color: var(--ds-ink-900);
   background: var(--ds-ink-900);
   color: var(--ds-paper-100);
+  transform: translateY(-1px);
 }
 
 .btn-solid {
   background: var(--ds-ink-900);
   color: var(--ds-paper-100);
   border: 1px solid var(--ds-ink-900);
+  box-shadow: 0 12px 28px -12px rgba(20, 19, 17, 0.45);
 }
 
 .btn-solid:hover {
   background: var(--ds-ink-700);
   border-color: var(--ds-ink-700);
+  transform: translateY(-1px);
 }
 
 .btn-solid:disabled {
@@ -298,7 +390,7 @@ a {
 }
 
 /* ==========================================================================
-   EDITORIAL TYPOGRAPHY
+   EDITORIAL TYPOGRAPHY (VJ Type Display Contrast & Ligatures)
    ========================================================================== */
 .eyebrow {
   display: inline-flex;
@@ -313,8 +405,14 @@ a {
 }
 
 .eyebrow::before {
+  content: '✦';
+  font-size: 0.62rem;
+  color: var(--ds-foil-300);
+}
+
+.eyebrow::after {
   content: '';
-  width: 22px;
+  width: 28px;
   height: 1px;
   background: var(--ds-foil-gradient);
 }
@@ -325,19 +423,20 @@ a {
   font-feature-settings: var(--otf-editorial);
   font-size: var(--type-hero);
   font-weight: 300;
-  line-height: 0.95;
-  letter-spacing: -0.024em;
+  line-height: 0.93;
+  letter-spacing: -0.026em;
 }
 
 .display-title em,
 .section-title em {
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   background: var(--ds-foil-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: var(--ds-foil-500);
   -webkit-text-fill-color: transparent;
+  padding-right: 0.06em;
 }
 
 .section-title {
@@ -346,38 +445,57 @@ a {
   font-feature-settings: var(--otf-editorial);
   font-size: var(--type-h1);
   font-weight: 300;
-  line-height: 1.02;
-  letter-spacing: -0.018em;
+  line-height: 1.01;
+  letter-spacing: -0.02em;
 }
 
 .section-intro {
   max-width: 60ch;
   margin: 0;
   font-size: var(--type-lead);
-  color: var(--ds-ink-500);
+  color: var(--ds-ink-700);
+}
+
+/* Editorial Drop-Cap Paragraph (Violaine & Jérémy Bookish Detail) */
+.vj-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 3.7rem;
+  line-height: 0.78;
+  padding: 0.12rem 0.65rem 0.1rem 0;
+  color: var(--ds-foil-500);
 }
 
 /* ==========================================================================
-   HERO SPREAD & DUAL ENTRY GLASS CARDS
+   HERO SPREAD, BOTANICAL FILIGREE & DUAL OVERLAPPING GLASS
    ========================================================================== */
 .hero {
   position: relative;
   overflow: clip;
   padding: clamp(3.25rem, 6vw, 5.75rem) 0;
   border-bottom: 1px solid var(--border-hairline);
-  background: var(--ambient-hero), var(--ds-paper-200);
+  background: rgba(252, 249, 244, 0.14);
+}
+
+.hero-filigree {
+  top: 6%;
+  left: 36%;
+  width: 560px;
+  height: 560px;
+  opacity: 0.48;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.14fr 0.86fr;
+  grid-template-columns: 1.12fr 0.88fr;
   gap: clamp(2.5rem, 5vw, 5.5rem);
   align-items: center;
 }
 
 .hero-lead {
   max-width: 52ch;
-  margin: 0 0 2.5rem;
+  margin: 0 0 2.4rem;
   color: var(--ds-ink-700);
   font-size: var(--type-lead);
   line-height: 1.68;
@@ -386,36 +504,31 @@ a {
 .dual-entry {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 1.05rem;
   margin-bottom: 2.35rem;
 }
 
 .entry-card {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.5rem 1.45rem;
+  gap: 0.42rem;
+  padding: 1.55rem 1.45rem;
   transition:
-    background-color var(--dur-med) var(--ease-editorial),
+    background var(--dur-med) var(--ease-editorial),
     border-color var(--dur-med) var(--ease-editorial),
-    transform var(--dur-med) var(--ease-editorial);
+    transform var(--dur-med) var(--ease-editorial),
+    box-shadow var(--dur-med) var(--ease-editorial);
 }
 
 .entry-card:hover {
   background: var(--surface-frosted-hover);
   border-color: var(--border-glass-active);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: var(--specular-rim), var(--shadow-glass-lg);
 }
 
 .entry-card:hover .entry-title {
   color: var(--ds-foil-700);
-}
-
-.entry-index {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.1rem;
-  color: var(--ds-foil-500);
 }
 
 .entry-title {
@@ -423,6 +536,7 @@ a {
   font-feature-settings: var(--otf-editorial);
   font-size: var(--type-h3);
   font-weight: 400;
+  margin-top: 0.25rem;
   transition: color var(--dur-fast) ease;
 }
 
@@ -433,14 +547,14 @@ a {
 
 .entry-arrow {
   position: absolute;
-  top: 1.4rem;
-  right: 1.1rem;
+  top: 1.5rem;
+  right: 1.2rem;
   color: var(--ds-foil-500);
   transition: transform var(--dur-fast) var(--ease-editorial);
 }
 
 .entry-card:hover .entry-arrow {
-  transform: translateX(3px);
+  transform: translateX(4px);
 }
 
 .hero-cta-row {
@@ -457,7 +571,7 @@ a {
 }
 
 /* ==========================================================================
-   PHOTOGRAPHIC FRAMES, VEIL BADGES & GOLD-FILAMENT SEAL
+   ARCHED PARISIAN PHOTOGRAPHIC FRAMES & OVERLAPPING CRYSTAL CARDS
    ========================================================================== */
 figure {
   margin: 0;
@@ -467,58 +581,126 @@ figure {
   position: relative;
   overflow: hidden;
   background: var(--ds-paper-300);
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--border-glass-gold);
   border-radius: var(--radius-editorial);
+  box-shadow: var(--shadow-glass-md);
 }
 
 .hero-frame {
+  position: relative;
   overflow: visible;
   border: none;
   background: transparent;
+  box-shadow: none;
 }
 
-.hero-frame > img {
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-editorial);
+/* Violaine & Jérémy Arched Archival Portrait Crop */
+.hero-arch-crop {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-arch);
+  border: 1px solid var(--border-glass-gold);
   box-shadow: var(--shadow-glass-lg);
 }
 
-.frame img {
+.frame img,
+.hero-arch-crop img {
   width: 100%;
   object-fit: cover;
   transition: transform var(--dur-slow) var(--ease-editorial);
 }
 
-.frame:hover img {
-  transform: scale(1.02);
+.frame:hover img,
+.hero-arch-crop:hover img {
+  transform: scale(1.025);
 }
 
 /* Veil Glass Floating Metadata Tag inside Photo Frames */
 .glass-badge {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
-  padding: 0.36rem 0.75rem;
+  top: 1.15rem;
+  right: 1.15rem;
+  padding: 0.4rem 0.85rem;
   border-radius: var(--radius-pill);
   font-size: 0.62rem;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.19em;
   text-transform: uppercase;
   color: var(--ds-ink-900);
-  z-index: 3;
+  z-index: 4;
+}
+
+/* Overlapping Frosted Crystal Caption Card on Photography (True Glass-over-Image!) */
+.photo-glass-plaque {
+  position: absolute;
+  left: 1.15rem;
+  bottom: 1.15rem;
+  max-width: 280px;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-editorial);
+  z-index: 4;
+}
+
+.plaque-kicker {
+  display: block;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ds-foil-700);
+  margin-bottom: 0.2rem;
+}
+
+.plaque-title {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.15;
+  color: var(--ds-ink-900);
+}
+
+/* Floating Hero Atelier Dossier Card (Overlaps Bottom-Right of Portrait!) */
+.hero-dossier-card {
+  position: absolute;
+  right: -24px;
+  bottom: -18px;
+  width: 238px;
+  padding: 1.05rem 1.2rem;
+  border-radius: var(--radius-editorial);
+  z-index: 5;
+}
+
+.dossier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ds-foil-700);
+  margin-bottom: 0.35rem;
+}
+
+.dossier-quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.22;
+  color: var(--ds-ink-900);
 }
 
 /* Violaine & Jeremy Gold-Filament Medallion (Crystal Loupe Tier) */
 .editorial-seal-medallion {
   position: absolute;
-  left: -36px;
-  bottom: 28px;
-  width: 150px;
-  height: 150px;
+  left: -38px;
+  bottom: 38px;
+  width: 156px;
+  height: 156px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  z-index: 4;
+  z-index: 5;
 }
 
 .gold-seal {
@@ -544,7 +726,7 @@ figure {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 0.8rem;
+  padding-top: 1.5rem;
   font-size: var(--type-colophon);
   font-feature-settings: var(--otf-tabular);
   letter-spacing: 0.18em;
@@ -553,101 +735,145 @@ figure {
 }
 
 /* ==========================================================================
-   FIVE VALUES BAND (Frosted Ribbon)
+   FIVE VALUES BAND (5 Floating Frosted Glass Cards over Aura)
    ========================================================================== */
 .values-band {
   position: relative;
+  overflow: clip;
+  padding: 2.75rem 0;
   border-bottom: 1px solid var(--border-hairline);
-  background:
-    linear-gradient(90deg, rgba(252, 250, 247, 0.88), rgba(239, 234, 225, 0.58), rgba(252, 250, 247, 0.88)),
-    var(--ds-paper-100);
+  background: rgba(252, 249, 244, 0.22);
 }
 
 .values-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
+  gap: 0.9rem;
 }
 
 .value-cell {
-  padding: 2.35rem 1.5rem;
-  border-right: 1px solid var(--border-hairline);
-  transition: background-color var(--dur-med) ease;
+  padding: 1.75rem 1.35rem;
+  transition:
+    transform var(--dur-med) var(--ease-editorial),
+    background var(--dur-med) var(--ease-editorial);
 }
 
 .value-cell:hover {
-  background: var(--surface-veil);
-}
-
-.value-cell:last-child {
-  border-right: none;
+  background: var(--surface-frosted-hover);
+  transform: translateY(-3px);
 }
 
 .cell-num {
   display: inline-block;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
   font-size: var(--type-colophon);
   font-feature-settings: var(--otf-tabular);
   letter-spacing: 0.2em;
-  color: var(--ds-foil-500);
+  color: var(--ds-foil-700);
 }
 
 .value-cell h2 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.45rem;
   font-family: var(--font-display);
   font-feature-settings: var(--otf-editorial);
-  font-size: 1.5rem;
+  font-size: 1.52rem;
   font-weight: 400;
 }
 
 .value-cell p {
   margin: 0;
-  font-size: 0.84rem;
-  color: var(--ds-ink-500);
+  font-size: 0.83rem;
+  color: var(--ds-ink-700);
 }
 
 /* ==========================================================================
-   SPECIALTY SECTIONS (UNIT I & UNIT II) + GOLD FILAMENT DIVIDER
+   SPECIALTY SECTIONS (UNIT I & UNIT II) + BOTANICAL FILIGREE BEHIND GLASS
    ========================================================================== */
 .specialty-section {
   position: relative;
+  overflow: clip;
   padding: var(--space-section) 0;
   border-bottom: 1px solid var(--border-hairline);
-  background: var(--ambient-section), var(--ds-paper-200);
+  background: rgba(252, 249, 244, 0.16);
 }
 
 .specialty-alt {
-  background: var(--ambient-section), var(--ds-paper-300);
+  background: rgba(232, 221, 204, 0.34);
+}
+
+.section-filigree-right {
+  right: 4%;
+  top: 18%;
+  width: 520px;
+  height: 520px;
+}
+
+.section-filigree-left {
+  left: 3%;
+  top: 16%;
+  width: 520px;
+  height: 520px;
 }
 
 .section-header {
-  margin-bottom: 3.25rem;
+  position: relative;
+  margin-bottom: 3.35rem;
+}
+
+.section-header-top {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.section-header-top .eyebrow {
+  margin-bottom: 0;
 }
 
 .editorial-spread {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(2.25rem, 4.2vw, 4.25rem);
-  align-items: start;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: clamp(2rem, 3.6vw, 3.5rem);
+  align-items: center;
+}
+
+.spread-reverse {
+  grid-template-columns: 1.04fr 0.96fr;
+}
+
+/* Subtle Editorial Overlap so Glass Cards catch the Image Edge Aura on Desktop */
+@media (min-width: 1025px) {
+  .editorial-spread:not(.spread-reverse) .bento-treatments {
+    margin-left: -2.25rem;
+    z-index: 3;
+  }
+  .spread-reverse .bento-treatments {
+    margin-right: -2.25rem;
+    z-index: 3;
+  }
 }
 
 .bento-treatments {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 1.05rem;
 }
 
 .treatment-card {
-  padding: 1.8rem;
+  padding: 1.85rem;
   transition:
     border-color var(--dur-med) var(--ease-editorial),
-    background-color var(--dur-med) var(--ease-editorial),
-    transform var(--dur-med) var(--ease-editorial);
+    background var(--dur-med) var(--ease-editorial),
+    transform var(--dur-med) var(--ease-editorial),
+    box-shadow var(--dur-med) var(--ease-editorial);
 }
 
 .treatment-card:hover {
   border-color: var(--border-glass-active);
   background: var(--surface-frosted-hover);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: var(--specular-rim), var(--shadow-glass-lg);
 }
 
 .treatment-card h3 {
@@ -656,25 +882,25 @@ figure {
   font-feature-settings: var(--otf-editorial);
   font-size: var(--type-h3);
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.14;
 }
 
 .treatment-card p {
   margin: 0;
   font-size: 0.87rem;
-  color: var(--ds-ink-500);
+  color: var(--ds-ink-700);
 }
 
 .section-footer-cta {
-  margin-top: 2.6rem;
+  margin-top: 2.75rem;
   display: flex;
   justify-content: flex-end;
 }
 
 /* Gold Filament Divider Between Clinical Axes */
 .filament-divider {
-  background: linear-gradient(180deg, var(--ds-paper-200) 0%, var(--ds-paper-300) 100%);
-  padding: 1.4rem 0;
+  background: linear-gradient(180deg var(--in-oklab), rgba(252, 249, 244, 0.16) 0%, rgba(232, 221, 204, 0.34) 100%);
+  padding: 1.6rem 0;
 }
 
 .filament-divider-inner {
@@ -697,16 +923,23 @@ figure {
    ABOUT & ARCHITECTURAL SPREAD
    ========================================================================== */
 .about-section {
+  position: relative;
+  overflow: clip;
   padding: var(--space-section) 0;
   border-bottom: 1px solid var(--border-hairline);
-  background: var(--ds-paper-100);
+  background: rgba(253, 251, 248, 0.28);
 }
 
 .about-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 0.85fr 1.15fr;
   gap: clamp(2rem, 5vw, 5rem);
   margin-bottom: 3.5rem;
+  align-items: start;
+}
+
+.about-copy {
+  padding: clamp(1.6rem, 3vw, 2.4rem);
 }
 
 .about-copy p {
@@ -718,7 +951,7 @@ figure {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  margin: 2rem 0 0;
+  margin: 1.75rem 0 0;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border-hairline);
 }
@@ -738,22 +971,28 @@ figure {
 }
 
 /* ==========================================================================
-   4-STEP ONLINE BOOKING (Frosted Atelier Shell)
+   4-STEP ONLINE BOOKING (Crystal Loupe Shell over Celestial Filigree)
    ========================================================================== */
 .booking-section {
+  position: relative;
+  overflow: clip;
   padding: var(--space-section) 0;
-  background: var(--ambient-hero), var(--ds-paper-200);
+  background: rgba(252, 249, 244, 0.14);
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .booking-shell {
+  position: relative;
+  z-index: 2;
   display: grid;
   gap: 2.25rem;
-  max-width: 960px;
-  padding: clamp(1.85rem, 3.8vw, 3.25rem);
+  max-width: 980px;
+  padding: clamp(1.9rem, 4vw, 3.4rem);
 }
 
 .booking-step {
+  position: relative;
+  z-index: 3;
   border: none;
   border-top: 1px solid var(--border-hairline);
   padding: 2rem 0 0;
@@ -795,15 +1034,22 @@ figure {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 1.35rem 1.5rem;
+  padding: 1.4rem 1.55rem;
   border-radius: var(--radius-editorial);
-  border: 1px solid var(--border-glass);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   background: var(--surface-veil);
   backdrop-filter: var(--blur-veil);
   -webkit-backdrop-filter: var(--blur-veil);
-  box-shadow: var(--specular-top);
+  box-shadow: var(--specular-top), var(--shadow-glass-sm);
   cursor: pointer;
-  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  transition:
+    border-color var(--dur-fast) ease,
+    background var(--dur-fast) ease,
+    transform var(--dur-fast) ease;
+}
+
+.radio-card:hover {
+  transform: translateY(-2px);
 }
 
 .radio-card:has(input:checked) {
@@ -818,12 +1064,12 @@ figure {
 
 .radio-title {
   font-family: var(--font-display);
-  font-size: 1.38rem;
+  font-size: 1.4rem;
 }
 
 .radio-desc {
   font-size: 0.8rem;
-  color: var(--ds-ink-500);
+  color: var(--ds-ink-700);
 }
 
 .field-row {
@@ -845,19 +1091,22 @@ figure {
   font-size: var(--type-ui-label);
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--ds-ink-500);
+  color: var(--ds-ink-700);
 }
 
 .field input,
 .field select,
 .field textarea {
   width: 100%;
-  padding: 0.84rem 0.95rem;
+  padding: 0.85rem 0.98rem;
   font-family: var(--font-ui);
   font-size: 0.92rem;
   color: var(--ds-ink-900);
-  background: rgba(252, 250, 247, 0.76);
-  border: 1px solid var(--border-hairline-strong);
+  background: rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(196, 155, 89, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   border-radius: var(--radius-editorial);
   outline: none;
   transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
@@ -867,7 +1116,7 @@ figure {
 .field select:focus,
 .field textarea:focus {
   border-color: var(--ds-foil-500);
-  background: var(--ds-paper-100);
+  background: rgba(255, 255, 255, 0.86);
 }
 
 :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
@@ -891,14 +1140,17 @@ figure {
 }
 
 .slot-btn {
-  padding: 0.72rem 0.5rem;
+  padding: 0.74rem 0.5rem;
   font-family: var(--font-ui);
   font-feature-settings: var(--otf-tabular);
   font-size: 0.82rem;
   border-radius: var(--radius-editorial);
-  background: rgba(252, 250, 247, 0.78);
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--ds-ink-900);
-  border: 1px solid var(--border-hairline-strong);
+  border: 1px solid rgba(196, 155, 89, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
   cursor: pointer;
   transition:
     background-color var(--dur-fast) ease,
@@ -908,6 +1160,7 @@ figure {
 
 .slot-btn:hover:not(:disabled) {
   border-color: var(--ds-foil-500);
+  background: rgba(255, 255, 255, 0.78);
 }
 
 .slot-btn.is-selected {
@@ -936,7 +1189,7 @@ figure {
 
 .consent-row label {
   font-size: 0.82rem;
-  color: var(--ds-ink-500);
+  color: var(--ds-ink-700);
 }
 
 .form-actions {
@@ -964,8 +1217,10 @@ figure {
    CONTACT SECTION
    ========================================================================== */
 .contact-section {
+  position: relative;
+  overflow: clip;
   padding: var(--space-section) 0;
-  background: var(--ambient-section), var(--ds-paper-300);
+  background: rgba(232, 221, 204, 0.32);
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -995,22 +1250,32 @@ figure {
 }
 
 .contact-form {
-  padding: clamp(1.8rem, 3.2vw, 2.75rem);
+  position: relative;
+  padding: clamp(1.85rem, 3.4vw, 2.85rem);
+}
+
+.contact-form > * {
+  position: relative;
+  z-index: 3;
 }
 
 /* ==========================================================================
-   FOOTER & EX-LIBRIS STAMP
+   FOOTER & ORNATE VIOLAINE & JÉRÉMY EX-LIBRIS CREST
    ========================================================================== */
 .site-footer {
-  padding: 4rem 0 3.25rem;
-  background: var(--ds-ink-900);
+  position: relative;
+  overflow: clip;
+  padding: 4.5rem 0 3.25rem;
+  background:
+    radial-gradient(560px 320px at 85% 20%, rgba(196, 155, 89, 0.16), transparent 70%),
+    var(--ds-ink-900);
   color: var(--ds-paper-200);
 }
 
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 2.75rem;
 }
 
 .footer-top {
@@ -1025,7 +1290,7 @@ figure {
   margin: 0;
   font-family: var(--font-display);
   font-feature-settings: var(--otf-editorial);
-  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
   font-weight: 300;
   letter-spacing: 0.02em;
 }
@@ -1033,13 +1298,14 @@ figure {
 .footer-exlibris {
   display: inline-flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.65rem 1.15rem;
+  gap: 0.95rem;
+  padding: 0.78rem 1.35rem;
   border-radius: var(--radius-pill);
   background: var(--surface-dark-glass);
   backdrop-filter: var(--blur-veil);
   -webkit-backdrop-filter: var(--blur-veil);
-  border: 1px solid rgba(202, 167, 108, 0.34);
+  border: 1px solid rgba(223, 196, 140, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
   font-size: var(--type-colophon);
   letter-spacing: 0.22em;
   color: var(--ds-foil-100);
@@ -1076,8 +1342,9 @@ figure {
   .values-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .value-cell {
-    border-bottom: 1px solid var(--border-hairline);
+  .hero-dossier-card {
+    right: 12px;
+    bottom: 12px;
   }
 }
 
@@ -1090,22 +1357,22 @@ figure {
     grid-template-columns: 1fr;
   }
   .editorial-seal-medallion {
-    left: 14px;
-    bottom: 14px;
-    width: 114px;
-    height: 114px;
+    left: 12px;
+    bottom: 12px;
+    width: 112px;
+    height: 112px;
   }
   .gold-seal {
-    width: 104px;
-    height: 104px;
+    width: 102px;
+    height: 102px;
+  }
+  .hero-dossier-card {
+    display: none;
   }
   .slots-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .values-grid {
     grid-template-columns: 1fr;
-  }
-  .value-cell {
-    border-right: none;
   }
 }

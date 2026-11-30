@@ -1,111 +1,169 @@
 /* ==========================================================================
-   ATELIER VANCE — EDITORIAL & MINERAL GLASSMORPHISM DESIGN SYSTEM
-   Art Direction Reference: Violaine & Jérémy (Parisian Print + Hot-Foil + Quartz Glass)
+   ATELIER VANCE — EDITORIAL & HIGH-REFRACTION GLASSMORPHISM DESIGN SYSTEM v2
+   Art Direction Reference: Violaine & Jérémy (VJ Type, Parisian Monograph,
+   Botanical Hot-Foil Engraving & Sculpted Quartz Glassmorphism)
    ========================================================================== */
 
 :root {
   /* 0. Safe Perceptual Color Space Token (Modern Web Guidance: visual-effects) */
   --in-oklab: ;
 
-  /* 1. Primitive Palette — Mineral Paper & Limestone */
-  --ds-paper-100: #fcfaf7;
-  --ds-paper-200: #f7f4ef;
-  --ds-paper-300: #efeae1;
-  --ds-paper-400: #e4dccd;
+  /* 1. Primitive Palette — Parisian Parchment, Dusty Blush & Swiss Limestone */
+  --ds-paper-100: #fdfbf8;
+  --ds-paper-200: #f6f1e9;
+  --ds-paper-300: #ece4d7;
+  --ds-paper-400: #dfd3c0;
+
+  /* Violaine & Jérémy signature atmospheric undertones (for glass refraction) */
+  --ds-aura-gold: rgba(205, 162, 92, 0.42);
+  --ds-aura-blush: rgba(212, 168, 152, 0.34);
+  --ds-aura-sage: rgba(169, 184, 170, 0.30);
+  --ds-aura-pearl: rgba(255, 255, 255, 0.92);
 
   /* 2. Editorial Inks */
-  --ds-ink-900: #141311;
-  --ds-ink-700: #383530;
-  --ds-ink-500: #605b53;
-  --ds-ink-300: #968f84;
+  --ds-ink-900: #131210;
+  --ds-ink-700: #33302b;
+  --ds-ink-500: #59534b;
+  --ds-ink-300: #8e867a;
 
   /* 3. Hot-Foil Gold Filaments (4-Stop Metallic Scale, >= 3:1 large-text contrast) */
-  --ds-foil-100: #e5cf9e;
-  --ds-foil-300: #b89254;
-  --ds-foil-500: #96723c;
-  --ds-foil-700: #6e5025;
-  --ds-foil-soft: rgba(168, 132, 76, 0.13);
+  --ds-foil-100: #edd9ad;
+  --ds-foil-300: #c49b59;
+  --ds-foil-500: #946f38;
+  --ds-foil-700: #694b20;
+  --ds-foil-soft: rgba(196, 155, 89, 0.16);
   --ds-foil-gradient: linear-gradient(
     135deg var(--in-oklab),
     var(--ds-foil-300) 0%,
     var(--ds-foil-500) 52%,
     var(--ds-foil-700) 100%
   );
+  --ds-foil-shimmer: linear-gradient(
+    115deg var(--in-oklab),
+    var(--ds-foil-700) 0%,
+    var(--ds-foil-300) 35%,
+    var(--ds-foil-100) 50%,
+    var(--ds-foil-500) 70%,
+    var(--ds-foil-700) 100%
+  );
   --ds-foil-rule: linear-gradient(
     90deg var(--in-oklab),
     transparent 0%,
-    rgba(168, 132, 76, 0.22) 18%,
-    rgba(202, 167, 108, 0.68) 50%,
-    rgba(168, 132, 76, 0.22) 82%,
+    rgba(168, 132, 76, 0.28) 15%,
+    rgba(202, 167, 108, 0.85) 50%,
+    rgba(168, 132, 76, 0.28) 85%,
     transparent 100%
   );
 
   /* 4. Semantic Clinical Status */
   --ds-status-error: #962b2b;
-  --ds-status-ok: #295640;
+  --ds-status-ok: #26543d;
 
-  /* 5. Editorial Typography & OpenType Features */
+  /* 5. Editorial Typography & OpenType Features (VJ Type Sensibility) */
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --otf-editorial: 'liga' 1, 'dlig' 1, 'kern' 1, 'onum' 1;
+  --otf-editorial: 'liga' 1, 'dlig' 1, 'kern' 1, 'onum' 1, 'swsh' 1;
   --otf-tabular: 'tnum' 1, 'cv02' 1;
 
-  --type-hero: clamp(3.25rem, 6.4vw, 5.75rem);
-  --type-h1: clamp(2.4rem, 4.3vw, 3.85rem);
-  --type-h2: clamp(1.65rem, 2.4vw, 2.25rem);
-  --type-h3: clamp(1.35rem, 1.6vw, 1.6rem);
-  --type-lead: clamp(1.02rem, 1.15vw, 1.14rem);
+  --type-hero: clamp(3.4rem, 6.8vw, 6.1rem);
+  --type-h1: clamp(2.5rem, 4.5vw, 4.1rem);
+  --type-h2: clamp(1.7rem, 2.5vw, 2.35rem);
+  --type-h3: clamp(1.38rem, 1.65vw, 1.68rem);
+  --type-lead: clamp(1.04rem, 1.18vw, 1.16rem);
   --type-body: 0.9375rem;
-  --type-ui-label: 0.7rem;
-  --type-colophon: 0.64rem;
+  --type-ui-label: 0.69rem;
+  --type-colophon: 0.63rem;
 
-  /* 6. Blur, Saturation & Opacity Tokens (3-Tier Mineral Glassmorphism) */
-  --blur-veil: blur(10px) saturate(128%);
-  --blur-frosted: blur(20px) saturate(148%);
-  --blur-crystal: blur(28px) saturate(168%);
+  /* 6. HIGH-REFRACTION GLASSMORPHISM TOKENS (Intensified Optical Depth) */
+  --blur-veil: blur(16px) saturate(165%);
+  --blur-frosted: blur(28px) saturate(185%) contrast(102%);
+  --blur-crystal: blur(38px) saturate(200%) contrast(104%);
 
-  --surface-veil: rgba(252, 250, 247, 0.46);
-  --surface-frosted: rgba(252, 250, 247, 0.60);
-  --surface-frosted-hover: rgba(252, 250, 247, 0.78);
-  --surface-crystal: rgba(252, 250, 247, 0.80);
-  --surface-dark-glass: rgba(28, 26, 23, 0.62);
+  /* Lower alpha + directional prism gradient = genuine translucent crystal */
+  --surface-veil: linear-gradient(
+    135deg var(--in-oklab),
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(252, 248, 242, 0.28) 55%,
+    rgba(238, 225, 203, 0.36) 100%
+  );
+  --surface-frosted: linear-gradient(
+    135deg var(--in-oklab),
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(252, 249, 244, 0.34) 48%,
+    rgba(237, 223, 198, 0.42) 100%
+  );
+  --surface-frosted-hover: linear-gradient(
+    135deg var(--in-oklab),
+    rgba(255, 255, 255, 0.80) 0%,
+    rgba(252, 249, 244, 0.48) 50%,
+    rgba(237, 221, 192, 0.54) 100%
+  );
+  --surface-crystal: linear-gradient(
+    135deg var(--in-oklab),
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(251, 247, 240, 0.46) 52%,
+    rgba(236, 220, 190, 0.56) 100%
+  );
+  --surface-dark-glass: linear-gradient(
+    135deg var(--in-oklab),
+    rgba(44, 40, 34, 0.72) 0%,
+    rgba(22, 20, 17, 0.52) 100%
+  );
 
-  /* 7. Specular Edges, Refractive Rims & Hairlines */
-  --border-hairline: rgba(20, 19, 17, 0.11);
-  --border-hairline-strong: rgba(20, 19, 17, 0.25);
-  --border-glass: rgba(168, 132, 76, 0.26);
-  --border-glass-active: rgba(168, 132, 76, 0.56);
+  /* 7. Specular Prism Edges & Hairlines */
+  --border-hairline: rgba(20, 19, 17, 0.12);
+  --border-hairline-strong: rgba(20, 19, 17, 0.26);
+  --border-glass: rgba(255, 255, 255, 0.58);
+  --border-glass-gold: rgba(196, 155, 89, 0.42);
+  --border-glass-active: rgba(196, 155, 89, 0.75);
 
-  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  --specular-top:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset 1px 0 0 rgba(255, 255, 255, 0.62);
   --specular-rim:
-    inset 0 1px 0 rgba(255, 255, 255, 0.90),
-    inset 1px 0 0 rgba(255, 255, 255, 0.52),
-    inset 0 -1px 0 rgba(168, 132, 76, 0.16);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.68),
+    inset 0 -1px 0 rgba(196, 155, 89, 0.28),
+    inset 0 0 28px rgba(255, 255, 255, 0.26);
 
-  /* 8. Atmospheric Shadows (Warm Ink, Zero Muddy Grey) */
-  --shadow-glass-sm: 0 10px 28px -18px rgba(20, 19, 17, 0.16);
-  --shadow-glass-md: 0 22px 48px -26px rgba(20, 19, 17, 0.21);
-  --shadow-glass-lg: 0 32px 68px -30px rgba(20, 19, 17, 0.28);
+  /* 8. Layered Optical Shadows + Warm Caustic Glow */
+  --shadow-glass-sm:
+    0 12px 30px -14px rgba(20, 19, 17, 0.18),
+    0 2px 10px -2px rgba(168, 132, 76, 0.10);
+  --shadow-glass-md:
+    0 24px 54px -20px rgba(20, 19, 17, 0.22),
+    0 6px 20px -6px rgba(168, 132, 76, 0.14);
+  --shadow-glass-lg:
+    0 34px 76px -24px rgba(20, 19, 17, 0.28),
+    0 10px 28px -8px rgba(168, 132, 76, 0.18);
 
-  /* 9. Ambient Light Orbs (Behind Glass Surfaces) */
+  /* 9. Rich Parisian Ambient Auras (Makes backdrop-filter visibly refract!) */
   --ambient-hero:
-    radial-gradient(640px 480px at 82% 22%, rgba(208, 174, 114, 0.27), transparent 70%),
-    radial-gradient(500px 420px at 14% 78%, rgba(255, 255, 255, 0.82), transparent 72%),
-    radial-gradient(420px 360px at 54% 48%, rgba(228, 214, 190, 0.36), transparent 74%);
+    radial-gradient(620px 500px at 80% 20%, var(--ds-aura-gold), transparent 68%),
+    radial-gradient(540px 440px at 18% 32%, var(--ds-aura-blush), transparent 70%),
+    radial-gradient(500px 420px at 48% 82%, var(--ds-aura-sage), transparent 72%),
+    radial-gradient(440px 360px at 12% 88%, var(--ds-aura-pearl), transparent 70%);
 
   --ambient-section:
-    radial-gradient(580px 440px at 88% 18%, rgba(208, 174, 114, 0.22), transparent 70%),
-    radial-gradient(520px 420px at 10% 84%, rgba(255, 255, 255, 0.78), transparent 72%);
+    radial-gradient(600px 460px at 86% 22%, var(--ds-aura-gold), transparent 68%),
+    radial-gradient(540px 440px at 14% 74%, var(--ds-aura-blush), transparent 70%),
+    radial-gradient(480px 380px at 52% 50%, var(--ds-aura-pearl), transparent 74%);
+
+  --ambient-alt:
+    radial-gradient(620px 480px at 16% 24%, var(--ds-aura-gold), transparent 68%),
+    radial-gradient(540px 440px at 84% 76%, var(--ds-aura-sage), transparent 70%),
+    radial-gradient(460px 380px at 50% 45%, var(--ds-aura-blush), transparent 74%);
 
   /* 10. Spatial Scale, Radii & Motion */
-  --max-w: 1320px;
-  --space-section: clamp(4.25rem, 7.2vw, 6.75rem);
-  --radius-editorial: 2px;
+  --max-w: 1340px;
+  --space-section: clamp(4.5rem, 7.6vw, 7.25rem);
+  --radius-editorial: 4px;
+  --radius-arch: 180px 180px 4px 4px;
   --radius-pill: 999px;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 200ms;
-  --dur-med: 420ms;
-  --dur-slow: 900ms;
+  --dur-fast: 220ms;
+  --dur-med: 460ms;
+  --dur-slow: 950ms;
 }
 
 @supports (background: linear-gradient(in oklab, white, black)) {
@@ -115,14 +173,15 @@
 }
 
 /* ==========================================================================
-   REUSABLE GLASSMORPHISM PRIMITIVES
+   REUSABLE GLASSMORPHISM PRIMITIVES (3-Tier Sculpted Quartz)
    ========================================================================== */
 
 .glass-veil {
+  position: relative;
   background: var(--surface-veil);
   backdrop-filter: var(--blur-veil);
   -webkit-backdrop-filter: var(--blur-veil);
-  border: 1px solid rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.74);
   box-shadow: var(--specular-top), var(--shadow-glass-sm);
 }
 
@@ -136,19 +195,20 @@
   box-shadow: var(--specular-rim), var(--shadow-glass-md);
 }
 
-/* Oblique 1px Refractive Specular Rim (White Pearl top-left -> Champagne Gold bottom-right) */
+/* Oblique 1.25px Refractive Prism Rim (Bright Pearl -> Gold Foil -> Pearl) */
 .glass-frosted::before,
 .glass-crystal::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1px;
+  padding: 1.25px;
   background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(255, 255, 255, 0.18) 44%,
-    rgba(202, 167, 108, 0.48) 100%
+    135deg var(--in-oklab),
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(237, 217, 173, 0.55) 36%,
+    rgba(196, 155, 89, 0.68) 72%,
+    rgba(255, 255, 255, 0.88) 100%
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -159,6 +219,7 @@
     linear-gradient(#000 0 0);
   mask-composite: exclude;
   pointer-events: none;
+  z-index: 2;
 }
 
 .glass-crystal {
@@ -166,32 +227,60 @@
   background: var(--surface-crystal);
   backdrop-filter: var(--blur-crystal);
   -webkit-backdrop-filter: var(--blur-crystal);
-  border: 1px solid var(--border-glass-active);
+  border: 1px solid var(--border-glass-gold);
   box-shadow: var(--specular-rim), var(--shadow-glass-lg);
 }
 
-/* Fallback when backdrop-filter is unavailable or reduced-transparency is requested */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-veil,
   .glass-frosted,
   .glass-crystal {
-    background: rgba(251, 249, 245, 0.95);
+    background: rgba(252, 250, 247, 0.93);
   }
 }
 
 /* ==========================================================================
-   EDITORIAL ORNAMENT & GOLD FILAMENT UTILITIES
+   VIOLAINE & JÉRÉMY EDITORIAL ORNAMENTS & PRINT CRAFT UTILITIES
    ========================================================================== */
 
-/* Subtle organic cotton-paper grain overlay (non-invasive, 0.024 opacity) */
+/* Subtle organic cotton-paper grain overlay */
 body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 999;
   pointer-events: none;
-  opacity: 0.024;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* French Print Double-Filet Gold Inner Frame on Photography */
+.double-filet::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(237, 217, 173, 0.58);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* VJ Type Style Oval Roman Cartouche Badge */
+.vj-cartouche {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.7rem;
+  height: 1.65rem;
+  padding: 0 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(196, 155, 89, 0.58);
+  background: rgba(255, 255, 255, 0.42);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--ds-foil-700);
 }
 
 /* Editorial Gold-Filament Corner Registration Marks */
@@ -202,18 +291,25 @@ body::after {
 .filament-corners::after {
   content: '';
   position: absolute;
-  inset: -6px;
+  inset: -8px;
   pointer-events: none;
   background:
-    linear-gradient(to right, var(--ds-foil-300) 10px, transparent 10px) 0 0 / 20px 20px no-repeat,
-    linear-gradient(to bottom, var(--ds-foil-300) 10px, transparent 10px) 0 0 / 20px 20px no-repeat,
-    linear-gradient(to left, var(--ds-foil-300) 10px, transparent 10px) 100% 100% / 20px 20px no-repeat,
-    linear-gradient(to top, var(--ds-foil-300) 10px, transparent 10px) 100% 100% / 20px 20px no-repeat;
-  opacity: 0.72;
+    linear-gradient(to right, var(--ds-foil-300) 14px, transparent 14px) 0 0 / 24px 24px no-repeat,
+    linear-gradient(to bottom, var(--ds-foil-300) 14px, transparent 14px) 0 0 / 24px 24px no-repeat,
+    linear-gradient(to left, var(--ds-foil-300) 14px, transparent 14px) 100% 100% / 24px 24px no-repeat,
+    linear-gradient(to top, var(--ds-foil-300) 14px, transparent 14px) 100% 100% / 24px 24px no-repeat;
+  opacity: 0.85;
 }
 
 /* Non-rectangular SVG foil stamps use drop-shadow instead of box-shadow */
 .foil-drop-shadow {
-  filter: drop-shadow(0 2px 6px rgba(124, 93, 48, 0.22));
+  filter: drop-shadow(0 3px 8px rgba(124, 93, 48, 0.26));
 }
 
+/* Background Botanical / Celestial Filigree Layer (Placed BEHIND Glass Panels!) */
+.vj-filigree-bg {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+}
