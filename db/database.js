@@ -26,7 +26,7 @@ async function initDatabase() {
         patient_name VARCHAR(120) NOT NULL,
         patient_email VARCHAR(160) NOT NULL,
         patient_phone VARCHAR(40),
-        language VARCHAR(5) NOT NULL DEFAULT 'ES',
+        language VARCHAR(5) NOT NULL DEFAULT 'EN',
         notes TEXT,
         privacy_consent BOOLEAN NOT NULL DEFAULT TRUE,
         status VARCHAR(20) NOT NULL DEFAULT 'confirmed',
@@ -43,7 +43,7 @@ async function initDatabase() {
         phone VARCHAR(40),
         specialty VARCHAR(60) NOT NULL DEFAULT 'general',
         message TEXT NOT NULL,
-        language VARCHAR(5) NOT NULL DEFAULT 'ES',
+        language VARCHAR(5) NOT NULL DEFAULT 'EN',
         privacy_consent BOOLEAN NOT NULL DEFAULT TRUE,
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       );
@@ -72,7 +72,7 @@ async function initDatabase() {
       patient_name TEXT NOT NULL,
       patient_email TEXT NOT NULL,
       patient_phone TEXT,
-      language TEXT NOT NULL DEFAULT 'ES',
+      language TEXT NOT NULL DEFAULT 'EN',
       notes TEXT,
       privacy_consent INTEGER NOT NULL DEFAULT 1,
       status TEXT NOT NULL DEFAULT 'confirmed',
@@ -87,7 +87,7 @@ async function initDatabase() {
       phone TEXT,
       specialty TEXT NOT NULL DEFAULT 'general',
       message TEXT NOT NULL,
-      language TEXT NOT NULL DEFAULT 'ES',
+      language TEXT NOT NULL DEFAULT 'EN',
       privacy_consent INTEGER NOT NULL DEFAULT 1,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
@@ -134,7 +134,7 @@ async function createAppointment(payload) {
         payload.patient_name,
         payload.patient_email,
         payload.patient_phone || null,
-        payload.language || 'ES',
+        payload.language || 'EN',
         payload.notes || null,
         true
       ]
@@ -187,7 +187,7 @@ async function createLead(payload) {
         payload.phone || null,
         payload.specialty || 'general',
         payload.message,
-        payload.language || 'ES',
+        payload.language || 'EN',
         true
       ]
     );

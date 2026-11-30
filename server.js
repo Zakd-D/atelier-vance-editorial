@@ -85,28 +85,28 @@ app.post('/api/appointments', async (req, res) => {
       patient_name,
       patient_email,
       patient_phone,
-      language = 'ES',
+      language = 'EN',
       notes,
       privacy_consent
     } = req.body || {};
 
     if (!['odontologia', 'medicina_estetica'].includes(unit)) {
-      return res.status(400).json({ error: 'Unidad clínica inválida.' });
+      return res.status(400).json({ error: 'Invalid clinical unit.' });
     }
     if (!treatment || typeof treatment !== 'string' || treatment.trim().length < 2) {
-      return res.status(400).json({ error: 'Seleccione un tratamiento.' });
+      return res.status(400).json({ error: 'Please select a treatment.' });
     }
     if (!isValidDate(appointment_date) || !STANDARD_SLOTS.includes(appointment_time)) {
-      return res.status(400).json({ error: 'Fecha u horario inválido.' });
+      return res.status(400).json({ error: 'Invalid date or time slot.' });
     }
     if (!patient_name || typeof patient_name !== 'string' || patient_name.trim().length < 2) {
-      return res.status(400).json({ error: 'Ingrese su nombre completo.' });
+      return res.status(400).json({ error: 'Please enter your full name.' });
     }
     if (!isValidEmail(patient_email)) {
-      return res.status(400).json({ error: 'Ingrese un correo electrónico válido.' });
+      return res.status(400).json({ error: 'Please enter a valid email address.' });
     }
     if (privacy_consent !== true) {
-      return res.status(400).json({ error: 'Debe aceptar la política de privacidad (LPD Suiza).' });
+      return res.status(400).json({ error: 'You must accept the Swiss FADP privacy policy.' });
     }
 
     const record = await createAppointment({
@@ -118,11 +118,11 @@ app.post('/api/appointments', async (req, res) => {
       patient_name: patient_name.trim().slice(0, 120),
       patient_email: patient_email.trim().toLowerCase().slice(0, 160),
       patient_phone: patient_phone ? String(patient_phone).trim().slice(0, 40) : null,
-      language: ['DE', 'ES', 'IT'].includes(language) ? language : 'ES',
+      language: ['EN', 'DE', 'ES', 'IT'].includes(language) ? language : 'EN',
       notes: notes ? String(notes).trim().slice(0, 500) : null
     });
 
-    return res.status(201).json({ message: 'Reserva confirmada', appointment: record });
+    return res.status(201).json({ message: 'Appointment confirmed', appointment: record });
   } catch (err) {
     const msg = String(err.message || '');
     if (msg.includes('UNIQUE') || err.code === '23505') {
@@ -135,20 +135,20 @@ app.post('/api/appointments', async (req, res) => {
 
 app.post('/api/leads', async (req, res) => {
   try {
-    const { full_name, email, phone, specialty = 'general', message, language = 'ES', privacy_consent } =
+    const { full_name, email, phone, specialty = 'general', message, language = 'EN', privacy_consent } =
       req.body || {};
 
     if (!full_name || typeof full_name !== 'string' || full_name.trim().length < 2) {
-      return res.status(400).json({ error: 'Ingrese su nombre completo.' });
+      return res.status(400).json({ error: 'Please enter your full name.' });
     }
     if (!isValidEmail(email)) {
-      return res.status(400).json({ error: 'Ingrese un correo electrónico válido.' });
+      return res.status(400).json({ error: 'Please enter a valid email address.' });
     }
     if (!message || typeof message !== 'string' || message.trim().length < 5) {
-      return res.status(400).json({ error: 'Escriba brevemente su consulta.' });
+      return res.status(400).json({ error: 'Please write a brief message.' });
     }
     if (privacy_consent !== true) {
-      return res.status(400).json({ error: 'Debe aceptar la política de privacidad (LPD Suiza).' });
+      return res.status(400).json({ error: 'You must accept the Swiss FADP privacy policy.' });
     }
 
     const record = await createLead({
@@ -157,10 +157,10 @@ app.post('/api/leads', async (req, res) => {
       phone: phone ? String(phone).trim().slice(0, 40) : null,
       specialty: String(specialty).trim().slice(0, 60),
       message: message.trim().slice(0, 1000),
-      language: ['DE', 'ES', 'IT'].includes(language) ? language : 'ES'
+      language: ['EN', 'DE', 'ES', 'IT'].includes(language) ? language : 'EN'
     });
 
-    return res.status(201).json({ message: 'Consulta recibida', lead: record });
+    return res.status(201).json({ message: 'Inquiry received', lead: record });
   } catch (err) {
     console.error('Create lead error:', err);
     return res.status(500).json({ error: 'Error interno al registrar la consulta.' });

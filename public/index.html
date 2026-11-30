@@ -1,42 +1,49 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atelier Vance — Odontología Estética &amp; Medicina Regenerativa · Zürich</title>
-  <meta name="description" content="Plataforma clínica editorial en Alstetten, Zürich. Dos unidades separadas: Odontología Estética y Medicina Estética &amp; Láser. Reserva online en 4 pasos." />
+  <title>Atelier Vance — Aesthetic Dentistry &amp; Regenerative Medicine · Zürich</title>
+  <meta name="description" content="Boutique Swiss clinical platform in Altstetten, Zürich. Two separate disciplines: Aesthetic Dentistry and Aesthetic Medicine &amp; Laser. 4-step online booking." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content" data-i18n="skip">Saltar al contenido</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Atelier Vance Inicio">
+      <a href="#top" class="brand" aria-label="Atelier Vance Home">
         <span class="brand-name">ATELIER VANCE</span>
-        <span class="brand-meta">ZÜRICH · ALSTETTEN</span>
+        <span class="brand-meta">ZÜRICH · ALTSTETTEN</span>
       </a>
 
-      <nav class="main-nav" aria-label="Navegación principal">
-        <a href="#odontologia" data-i18n="nav_dentistry">Odontología</a>
-        <a href="#medicina-estetica" data-i18n="nav_aesthetics">Medicina Estética</a>
-        <a href="#especialista" data-i18n="nav_about">Sobre Mí</a>
-        <a href="#agenda" data-i18n="nav_booking">Agenda</a>
-        <a href="#contacto" data-i18n="nav_contact">Contacto</a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#odontologia" data-i18n="nav_dentistry">Dentistry</a>
+        <a href="#medicina-estetica" data-i18n="nav_aesthetics">Aesthetic Medicine</a>
+        <a href="#especialista" data-i18n="nav_about">About</a>
+        <a href="#agenda" data-i18n="nav_booking">Booking</a>
+        <a href="#contacto" data-i18n="nav_contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Selector de idioma">
-          <button type="button" class="lang-btn" data-lang="DE" aria-pressed="false">DE</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" class="lang-btn is-active" data-lang="ES" aria-pressed="true">ES</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" class="lang-btn" data-lang="IT" aria-pressed="false">IT</button>
+        <div class="lang-controls">
+          <button type="button" class="lang-btn is-active" data-lang="EN" aria-pressed="true">EN</button>
+          <details class="lang-menu" id="lang-menu">
+            <summary class="lang-summary" aria-label="Other languages">
+              <span data-i18n="lang_other">Other</span>
+              <span class="lang-caret" aria-hidden="true">▾</span>
+            </summary>
+            <div class="lang-dropdown" role="menu" aria-label="Other language options">
+              <button type="button" class="lang-option lang-btn" data-lang="DE" role="menuitem" aria-pressed="false">Deutsch · DE</button>
+              <button type="button" class="lang-option lang-btn" data-lang="ES" role="menuitem" aria-pressed="false">Español · ES</button>
+              <button type="button" class="lang-option lang-btn" data-lang="IT" role="menuitem" aria-pressed="false">Italiano · IT</button>
+            </div>
+          </details>
         </div>
-        <a href="#agenda" class="btn-outline" data-i18n="nav_cta">Reservar</a>
+        <a href="#agenda" class="btn-outline" data-i18n="nav_cta">Book</a>
       </div>
     </div>
   </header>

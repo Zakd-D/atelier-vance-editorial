@@ -140,10 +140,10 @@ a {
   gap: 1.25rem;
 }
 
-.lang-switch {
+.lang-controls {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.65rem;
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   color: var(--ink-muted);
@@ -163,6 +163,65 @@ a {
 .lang-btn:hover {
   color: var(--ink);
   font-weight: 500;
+}
+
+.lang-menu {
+  position: relative;
+}
+
+.lang-summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--hairline);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-menu[open] .lang-summary,
+.lang-summary:hover {
+  border-color: var(--hairline-strong);
+  color: var(--ink);
+}
+
+.lang-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.45rem);
+  min-width: 148px;
+  background: var(--paper);
+  border: 1px solid var(--hairline-strong);
+  display: flex;
+  flex-direction: column;
+  z-index: 60;
+}
+
+.lang-option {
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.lang-option:last-child {
+  border-bottom: none;
+}
+
+.lang-option:hover,
+.lang-option.is-active {
+  background: var(--paper-alt);
+  color: var(--ink);
 }
 
 /* BUTTONS */

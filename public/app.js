@@ -1,6 +1,12 @@
 (() => {
   const TREATMENTS = {
     odontologia: {
+      EN: [
+        'Invisible Orthodontics',
+        'Aesthetic Dentistry (Veneers & Whitening)',
+        'Digital Smile Design (DSD)',
+        'Professional Prophylaxis'
+      ],
       ES: [
         'Ortodoncia Invisible',
         'Estética Dental (Carillas & Blanqueamiento)',
@@ -21,6 +27,12 @@
       ]
     },
     medicina_estetica: {
+      EN: [
+        'Orofacial Harmonization',
+        'Light & Laser Therapy',
+        'Collagen Biostimulation',
+        'Regenerative Medicine (PRP)'
+      ],
       ES: [
         'Armonización Orofacial',
         'Terapia de Luz y Láser',
@@ -43,8 +55,116 @@
   };
 
   const I18N = {
+    EN: {
+      skip: 'Skip to content',
+      lang_other: 'Other',
+      nav_dentistry: 'Dentistry',
+      nav_aesthetics: 'Aesthetic Medicine',
+      nav_about: 'About',
+      nav_booking: 'Booking',
+      nav_contact: 'Contact',
+      nav_cta: 'Book',
+      hero_eyebrow: '00 / SWISS REGENERATIVE MEDICINE & AESTHETIC DENTISTRY',
+      hero_title_html: 'Regenerate,<br /><em>Harmonize</em> &amp;<br />Revitalize.',
+      hero_lead:
+        'Boutique clinical practice in Altstetten, Zürich. Two distinct disciplines delivered with Swiss precision, clinical rigor, and quietly transformative aesthetics.',
+      unit_dentistry: 'Aesthetic Dentistry',
+      unit_dentistry_sub: 'Invisible aligners · Veneers · DSD',
+      unit_aesthetics: 'Aesthetic Medicine & Laser',
+      unit_aesthetics_sub: 'Harmonization · Laser · Biostimulation · PRP',
+      hero_cta: 'Book consultation',
+      hero_note: 'Consultations in English, German, Spanish & Italian',
+      val_1_title: 'Science',
+      val_1_desc: 'Protocols grounded in clinical evidence and digital diagnostics.',
+      val_2_title: 'Precision',
+      val_2_desc: 'Millimeter-accurate planning tailored to individual anatomy.',
+      val_3_title: 'Regeneration',
+      val_3_desc: 'Biological tissue stimulation respecting natural equilibrium.',
+      val_4_title: 'Harmony',
+      val_4_desc: 'Subtle, proportionate outcomes free of artificial excess.',
+      val_5_title: 'Excellence',
+      val_5_desc: 'Swiss standards of safety, privacy, and continuity of care.',
+      dent_eyebrow: 'UNIT I / DEDICATED SPACE',
+      dent_title_html: 'Aesthetic <em>Dentistry</em>',
+      dent_intro:
+        'A clinical space dedicated exclusively to dental health, function, and architecture. Every case is digitally planned before intervention, prioritizing conservation and natural aesthetics.',
+      dent_t1_title: 'Invisible Orthodontics',
+      dent_t1_desc: '3D-planned transparent aligners designed to correct alignment and bite with complete discretion.',
+      dent_t2_title: 'Aesthetic Dentistry',
+      dent_t2_desc: 'Ultra-thin ceramic veneers and precision clinical whitening with Swiss biomaterials.',
+      dent_t3_title: 'Digital Smile Design (DSD)',
+      dent_t3_desc: 'Facial and dental digital simulation with mockups to validate proportions before treatment.',
+      dent_t4_title: 'Professional Prophylaxis',
+      dent_t4_desc: 'Guided biofilm therapy and gentle preventive periodontal maintenance.',
+      dent_cta: 'Book dental consultation →',
+      aes_eyebrow: 'UNIT II / DEDICATED SPACE',
+      aes_title_html: 'Aesthetic Medicine <em>&amp; Laser</em>',
+      aes_intro:
+        'Regenerative medical discipline focused on skin quality, cellular biostimulation, and orofacial balance — completely separated from the dental practice.',
+      aes_t1_title: 'Orofacial Harmonization',
+      aes_t1_desc: 'High-purity injectables guided by anatomical precision to restore natural structure and vitality.',
+      aes_t2_title: 'Light & Laser Therapy',
+      aes_t2_desc: 'Advanced photonic platforms for texture, luminosity, pigmentation, and controlled dermal renewal.',
+      aes_t3_title: 'Collagen Biostimulation',
+      aes_t3_desc: 'Progressive activation of endogenous collagen for lasting firmness without artificial volume.',
+      aes_t4_title: 'Regenerative Medicine (PRP)',
+      aes_t4_desc: 'Autologous platelet-rich plasma for cellular revitalization and tissue quality.',
+      aes_cta: 'Book aesthetic consultation →',
+      about_eyebrow: '03 / CLINICAL DIRECTION',
+      about_title_html: 'Dr. Elena <em>Vance</em>',
+      about_p1:
+        'Dental surgeon and regenerative aesthetic medicine specialist with international clinical experience across Spain and Switzerland. Her practice in Altstetten combines applied research, photonic technology, and an editorial sensibility toward facial and dental harmony.',
+      about_p2:
+        'Every patient receives an unhurried, discreet diagnosis in their preferred language under strict Swiss safety and medical confidentiality standards (FADP).',
+      cred_1_k: 'Location',
+      cred_2_k: 'Background',
+      cred_2_v: 'Clinical Doctorate · Spain & Switzerland',
+      cred_3_k: 'Languages',
+      book_eyebrow: '04 / ONLINE BOOKING',
+      book_title_html: 'Reserve in <em>four steps</em>',
+      book_intro:
+        'Select your clinical unit, treatment, and real-time availability. Your reservation is stored securely in our clinical database.',
+      step_1: 'Select clinical unit',
+      step_2: 'Select treatment',
+      step_3: 'Date & available time',
+      step_4: 'Patient details',
+      label_treatment: 'Treatment',
+      label_specialist: 'Specialist',
+      label_date: 'Date',
+      label_time: 'Available slots (CET / Zürich)',
+      label_name: 'Full name',
+      label_email: 'Email address',
+      label_phone: 'Phone / WhatsApp (optional)',
+      label_notes: 'Brief clinical notes (optional)',
+      label_consent:
+        'I consent to the confidential processing of my data to manage this appointment in accordance with the Swiss Federal Act on Data Protection (FADP).',
+      label_consent_short: 'I accept the privacy notice in accordance with Swiss FADP.',
+      btn_confirm_booking: 'Confirm reservation',
+      contact_eyebrow: '05 / DIRECT CONTACT',
+      contact_title_html: 'Inquire with <em>discretion</em>',
+      contact_intro:
+        'For preliminary questions, international patient coordination, or press inquiries, write directly to the atelier.',
+      contact_addr_k: 'Clinic',
+      contact_hours_k: 'Hours',
+      contact_hours_v: 'Monday to Friday · 09:00 – 18:00 CET',
+      label_specialty: 'Area of interest',
+      opt_general: 'General inquiry',
+      label_message: 'Message',
+      btn_send_lead: 'Send inquiry',
+      footer_sig: 'Exclusive. Personalized. Unforgettable.',
+      err_treatment: 'Please select a treatment.',
+      err_date: 'Please select a valid date.',
+      err_name: 'Please enter your full name.',
+      err_email: 'Please enter a valid email address.',
+      err_consent: 'You must accept the privacy policy.',
+      err_message: 'Please write a brief inquiry.',
+      msg_select_slot: 'Please select an available time slot.',
+      msg_booking_ok: 'Appointment confirmed. Reference code:',
+      msg_lead_ok: 'Inquiry received. We will respond shortly.'
+    },
     ES: {
       skip: 'Saltar al contenido',
+      lang_other: 'Otros',
       nav_dentistry: 'Odontología',
       nav_aesthetics: 'Medicina Estética',
       nav_about: 'Sobre Mí',
@@ -151,6 +271,7 @@
     },
     DE: {
       skip: 'Zum Inhalt springen',
+      lang_other: 'Weitere',
       nav_dentistry: 'Zahnästhetik',
       nav_aesthetics: 'Ästhetische Medizin',
       nav_about: 'Über Mich',
@@ -257,6 +378,7 @@
     },
     IT: {
       skip: 'Vai al contenuto',
+      lang_other: 'Altre',
       nav_dentistry: 'Odontoiatria',
       nav_aesthetics: 'Medicina Estetica',
       nav_about: 'Chi Sono',
@@ -363,7 +485,7 @@
     }
   };
 
-  let currentLang = 'ES';
+  let currentLang = 'EN';
 
   // --- Accessible Error Announcement synced with :user-invalid (Modern Web Guidance) ---
   const announcer = document.createElement('div');
@@ -442,8 +564,10 @@
   );
 
   // --- Language Switcher ---
+  const langMenu = document.getElementById('lang-menu');
+
   function applyLanguage(lang) {
-    currentLang = I18N[lang] ? lang : 'ES';
+    currentLang = I18N[lang] ? lang : 'EN';
     document.documentElement.lang = currentLang.toLowerCase();
     const dict = I18N[currentLang];
 
@@ -463,11 +587,21 @@
       btn.setAttribute('aria-pressed', String(active));
     });
 
+    if (langMenu) {
+      langMenu.removeAttribute('open');
+    }
+
     populateTreatments();
   }
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (langMenu && langMenu.hasAttribute('open') && !langMenu.contains(e.target)) {
+      langMenu.removeAttribute('open');
+    }
   });
 
   // --- 4-Step Booking Logic ---
@@ -484,7 +618,7 @@
 
   function populateTreatments() {
     const unit = getSelectedUnit();
-    const items = TREATMENTS[unit][currentLang] || TREATMENTS[unit].ES;
+    const items = TREATMENTS[unit][currentLang] || TREATMENTS[unit].EN;
     treatmentSelect.innerHTML = '';
     items.forEach((name) => {
       const opt = document.createElement('option');
@@ -689,7 +823,7 @@
     }
   });
 
-  // Init
-  populateTreatments();
+  // Init (English primary)
+  applyLanguage('EN');
   loadAvailability();
 })();
